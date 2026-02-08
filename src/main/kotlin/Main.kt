@@ -179,7 +179,7 @@ class TodoDone: CliktCommand(name="done") {
         }
     }
 }
-class TodoUnDone: CliktCommand(name="not done") {
+class TodoUnDone: CliktCommand(name="not-done") {
     val id by argument()
     val cient = HttpClient(CIO){
         install(Auth){

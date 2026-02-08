@@ -29,6 +29,7 @@ kotlin {
 
 application {
     mainClass.set("org.example.MainKt")
+    applicationDefaultJvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
 }
 
 tasks.shadowJar {
@@ -37,6 +38,8 @@ tasks.shadowJar {
     archiveVersion.set("1.0.0")
     manifest {
         attributes["Main-Class"] = "org.example.MainKt"
+        attributes["Manifest-Version"] = "1.0"
+        attributes["Add-Exports"] = "java.base/sun.nio.ch=ALL-UNNAMED"
     }
 }
 
@@ -48,4 +51,13 @@ tasks.register("fatJar") {
 
 tasks.test {
     useJUnitPlatform()
+    jvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
+}
+
+tasks.withType<JavaExec>().configureEach {
+    jvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
+}
+
+tasks.named<JavaExec>("run") {
+    jvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
 }
